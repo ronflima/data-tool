@@ -1,0 +1,22 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/go:1.27-trixie",
+  "features": {
+    "ghcr.io/devcontainers-community/features/direnv:1": {},
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
+  },
+  "mounts": [
+    {
+      "source": "${localEnv:USERPROFILE}${localEnv:HOME}/.ssh",
+      "target": "/tmp/host-ssh",
+      "type": "bind"
+    }
+  ],
+  "postCreateCommand": {
+    "direnv": "echo 'eval \"$(direnv hook bash)\"' >> ~/.bashrc; echo \"dotenv .env.local\" > ${containerWorkspaceFolder}/.envrc; touch ${containerWorkspaceFolder}/.env.local; direnv allow ${containerWorkspaceFolder}",
+    "workspace": "sudo chown -R vscode:vscode ${containerWorkspaceFolder}"
+  },
+    "remoteUser": "vscode",
+    "workspaceFolder": "/workspaces/data-tool"
+}
+
