@@ -1,0 +1,33 @@
+---
+description: Do not add defensive checks when a value is safely assumed to always be provided
+alwaysApply: true
+---
+
+# No Unnecessary Validity Checks
+
+Do not add nil/null/empty guards when the function contract or call site makes it safe to assume the value is always provided.
+
+- Prefer a clear precondition (caller always passes a valid value) over defensive branching inside helpers.
+- Put optional-value handling at the call site when something might not exist yet; keep callees lean.
+- Avoid `if x == nil { return nil }` (and similar) that only exist "just in case."
+
+```go
+// ❌ BAD — helper pretends the file might be missing
+func closeCsvOutput(outFile *os.File, w *csv.Writer) error {
+	if outFile == nil {
+		return nil
+	}
+	// ...
+}
+
+// ✅ GOOD — helper assumes outFile is always provided
+func closeCsvOutput(outFile *os.File, w *csv.Writer) error {
+	w.Flush()
+	// ...
+}
+
+// Call site handles the optional case
+if outFile != nil {
+	return closeCsvOutput(outFile, csvWriter)
+}
+```
