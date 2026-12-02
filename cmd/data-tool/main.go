@@ -1,6 +1,6 @@
 // -*-mode:go;encoding:utf-8-*-
 // Copyright (c) 2026 - Brazuca Studio - All Rights Reserved
-// Created: 2026-11-26 by Ronaldo Faria Lima<ronaldo@sparta>
+// Created: 2026-11-26 by Ronaldo Faria Lima<ronaldo@brazuca.dev>
 // This file purpose: Main entry point for the data tool application
 
 package main
