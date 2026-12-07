@@ -32,11 +32,36 @@ func readAllCSV(t *testing.T, path string) [][]string {
 
 func TestSplitCsv(t *testing.T) {
 	tests := []struct {
-		name  string
-		input string
-		rnum  int
-		want  [][][]string // files -> rows -> fields
+		name      string
+		input     string
+		rnum      int
+		useHeader bool
+		want      [][][]string // files -> rows -> fields
 	}{
+		{
+			name:      "headers repeated in every file",
+			input:     "h1,h2\na,1\nb,2\nc,3\n",
+			rnum:      2,
+			useHeader: true,
+			want: [][][]string{
+				{{"h1", "h2"}, {"a", "1"}, {"b", "2"}},
+				{{"h1", "h2"}, {"c", "3"}},
+			},
+		},
+		{
+			name:      "empty input with headers creates no files",
+			input:     "",
+			rnum:      2,
+			useHeader: true,
+			want:      nil,
+		},
+		{
+			name:      "header-only input creates no files",
+			input:     "h1,h2\n",
+			rnum:      2,
+			useHeader: true,
+			want:      nil,
+		},
 		{
 			name:  "empty input creates no files",
 			input: "",
@@ -96,7 +121,7 @@ func TestSplitCsv(t *testing.T) {
 			bname := filepath.Join(t.TempDir(), "out")
 			reader := csv.NewReader(strings.NewReader(tt.input))
 
-			if err := splitCsv(reader, tt.rnum, bname); err != nil {
+			if err := splitCsv(reader, tt.rnum, bname, tt.useHeader); err != nil {
 				t.Fatalf("splitCsv: %v", err)
 			}
 
